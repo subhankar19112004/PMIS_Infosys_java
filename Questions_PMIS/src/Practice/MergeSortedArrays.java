@@ -11,18 +11,35 @@ public class MergeSortedArrays {
         int m = 9;
         int n = nums2.length;
 
-        int[] n1Copy = new int[m];
+//        // Create a copy of the first array
+//        int[] n1Copy = new int[m];
+//
+//        System.arraycopy(nums1, 0, n1Copy, 0, m);
+//
+//        int p1 = 0, p2 = 0;
+//
+//        for(int i = 0; i < m + n; i++) {
+//
+//            if(p2 >= n || (p1 < m && n1Copy[p1] <= nums2[p2])) {
+//                nums1[i] = n1Copy[p1++];
+//            } else {
+//                nums1[i] = nums2[p2++];
+//            }
+//        }
 
-        System.arraycopy(nums1, 0, n1Copy, 0, m);
+        // We can also merge the two sorted arrays by not creating a copy of an array...
+        int p1 = m - 1;
+        int p2 = n - 1;
 
-        int p1 = 0, p2 = 0;
+        for(int i = m + n - 1; i >= 0; i--) {
+            if(p2 < 0) break;
 
-        for(int i = 0; i < m + n; i++) {
-
-            if(p2 >= n || (p1 < m && n1Copy[p1] <= nums2[p2])) {
-                nums1[i] = n1Copy[p1++];
+            if(p1 >= 0 && nums1[p1] > nums2[p2]) {
+                nums1[i] = nums1[p1];
+                --p1;
             } else {
-                nums1[i] = nums2[p2++];
+                nums1[i] = nums2[p2];
+                --p2;
             }
         }
 
